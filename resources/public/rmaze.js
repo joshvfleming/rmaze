@@ -14,7 +14,7 @@ rmaze = (function() {
             dataType: 'json',
             success: function(data) {
                 $("#content").html('');
-                rmaze.drawMaze(data.maze);
+                rmaze.drawMaze(data.maze, data.dimensions);
                 rmaze.solution = data.solution;
                 rmaze.container = $(".container");
                 rmaze.animateSolution();
@@ -22,8 +22,10 @@ rmaze = (function() {
         });
     };
 
-    rmaze.drawMaze = function(data) {
-        var container = $("<div class='container'></div");
+    rmaze.drawMaze = function(data, dimensions) {
+        var width = dimensions[0];
+        var container = $("<div class='container'></div>");
+        container.css("grid-template-columns", "repeat(" + width + ", 20px)");
         $("#content").append(container);
 
         for (var i=0, l=data.length; i<l; i++) {
@@ -55,7 +57,7 @@ rmaze = (function() {
                 var elPos = rmaze.solution[pos];
                 var el = $(rmaze.container[0].children[elPos]);
                 pos++;
-                
+
                 el.addClass("path-node");
 
                 timer = setTimeout(step, 50);

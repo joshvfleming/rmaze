@@ -1,11 +1,11 @@
 #content {
-    width: 600px;
-    height: 600px;
-    margin: 20px auto 20px auto;
-    border: #000000 1px solid;
 }
 
 .container {
+    display: grid;
+    width: fit-content;
+    margin: 20px auto 20px auto;
+    border: #000000 1px solid;
 }
 
 .controls {
@@ -13,10 +13,10 @@
 }
 
 .cell {
+    box-sizing: border-box;
     border: #000000 1px solid;
-    width: 18px;
-    height: 18px;
-    float: left;
+    width: 20px;
+    height: 20px;
 }
 
 .open-0 {

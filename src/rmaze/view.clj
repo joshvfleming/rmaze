@@ -23,7 +23,9 @@
 
 (defn maze
   [session]
-  (let [maze (generate-maze 30 30)
+  (let [width 30
+        height 30
+        maze (generate-maze width height)
         start (first (:vertices maze))
         goal (last (:vertices maze))
         solution (bfs maze start goal)]
@@ -33,5 +35,6 @@
                           (map #(direction-map (:direction %))
                                (:edges v)))
                         (:vertices maze))
+             :dimensions [width height]
              :solution (map :name solution)})
      :session session}))
