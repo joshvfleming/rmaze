@@ -11,7 +11,7 @@
             [ring.middleware.session.cookie :as cookie]
             [rmaze.view :as view]))
 
-(def secret-key "j7hfsrKo2uHkJR6b")
+(def secret-key (.getBytes "j7hfsrKo2uHkJR6b" "UTF-8"))
 
 (def cookie-store
      (cookie/cookie-store {:key secret-key}))
@@ -45,5 +45,6 @@
          (wrap-session {:store cookie-store
                         :cookie-name "rmaze-session"})))
 
-(defn -main [port]
-  (run-jetty app {:port (Integer. port)}))
+(defn -main [& [port]]
+  (let [^String port (or port "3000")]
+    (run-jetty app {:port (Integer/parseInt port)})))

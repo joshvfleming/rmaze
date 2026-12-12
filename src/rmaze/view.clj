@@ -23,14 +23,14 @@
 
 (defn maze
   [session]
-  (let [width 30
-        height 30
+  (let [width 100
+        height 100
         maze (generate-maze width height)
         start (first (:vertices maze))
         goal (last (:vertices maze))
         solution (bfs maze start goal)]
     {:headers {"Content-Type" "application/json; charset=utf-8"}
-     :body (json/json-str
+     :body (json/write-str
             {:maze (map (fn [v]
                           (map #(direction-map (:direction %))
                                (:edges v)))
